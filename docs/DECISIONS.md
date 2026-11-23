@@ -14,6 +14,7 @@ Choices that shape the engine, with the reason and the current status. A rule ch
 | D-008 | The fetcher pulls 40 weeks of history by default | Accepted |
 | D-009 | Zip fallback and a 12-hour local cache | Proposed |
 | D-010 | Gate thresholds are named parameters; the repository ships example values | Accepted |
+| D-011 | Validator reports only; errors block scoring, warnings go in the report | Proposed |
 
 ---
 
@@ -108,3 +109,18 @@ Choices that shape the engine, with the reason and the current status. A rule ch
 **Decision:** Gate thresholds are named parameters. The repository ships illustrative defaults in `config/thresholds.example.toml`. The engine reads `config/thresholds.local.toml` first when it exists, and git ignores that file. Documents refer to parameters by name and show example values only.
 
 **Consequences:** The engine loads this config (Milestone 3, with `engine.py`), and tests run against the example file. Output from the shipped defaults is illustrative.
+
+## D-011: Validator severities (proposed)
+
+**Context:** Milestone 2 asks for checks on missing weeks, holiday delays and zero-range windows.
+
+**Proposal:**
+- The validator only reports. It never drops, repairs or fills data.
+- **Errors** block a contract from being scored: no rows, duplicate weeks, missing or non-numeric positions or a missing week inside the scoring window, negative positions, fewer than 27 usable weeks (D-001), or a latest date that differs from the other contracts.
+- **Warnings** go in the report: gaps or missing values older than the scoring window, irregular spacing, stale data, and zero-range windows. The engine labels a zero-range contract NEUTRAL (D-003).
+- A report dated off a Tuesday is only a note. Holiday weeks shift dates, and the gap check catches real missing weeks.
+- Windows count reports, not calendar weeks.
+
+**Consequences:** The validator sees report dates, not publication dates, so it cannot see a late release such as the 2025 shutdown backlog. Tracking publication dates would be a separate change.
+
+**Status:** Proposed.
