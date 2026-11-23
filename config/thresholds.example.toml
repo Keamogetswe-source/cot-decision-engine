@@ -1,0 +1,17 @@
+# Illustrative gate thresholds on the 0-100 COT Index scale.
+# To use your own values, copy this file to config/thresholds.local.toml.
+# Git ignores that file, and the engine reads it first when it exists.
+
+window_weeks = 26
+
+[gates]
+unwind_low = 30           # Gate 1, BULLISH UNWIND: index at or below this
+unwind_low_prior = 20     # Gate 1, BULLISH UNWIND: prior-week index at or below this
+unwind_high = 70          # Gate 1, BEARISH UNWIND: index at or above this
+unwind_high_prior = 80    # Gate 1, BEARISH UNWIND: prior-week index at or above this
+extreme_high = 95         # Gate 2, EXTREME LONG: index at or above this
+extreme_low = 5           # Gate 2, EXTREME SHORT: index at or below this
+comm_flag_low = 20        # Gate 2, EXTREME LONG flag: commercial index at or below this
+comm_flag_high = 80       # Gate 2, EXTREME SHORT flag: commercial index at or above this
+trend_min = 25            # Gate 3: index at or above this
+trend_max = 75            # Gate 3: index at or below this
