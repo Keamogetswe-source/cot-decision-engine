@@ -1,6 +1,6 @@
 # Strategy Specification
 
-**Status:** Draft v0.2 (Milestone 1). Rules are transcribed from `MASTER_PROMPT.md`. The open questions from v0.1 are resolved in `DECISIONS.md` and reflected below.
+**Status:** Draft v0.2 (Milestone 1). Rules are transcribed from `MASTER_PROMPT.md`. The open questions from v0.1 are resolved in `DECISIONS.md` and reflected below. Gate thresholds are named parameters, and the values shown are examples (D-010).
 
 ## 1. Purpose
 
@@ -72,6 +72,23 @@ Gates are evaluated in order, 1 to 4, and every contract gets exactly one label.
 | 4 | **NEUTRAL** | All other states | No play |
 
 The label follows the index, not the sign of `Spec_Net`. When the two disagree (for example `EXTREME SHORT` while `Spec_Net` is positive), the report adds a sign-mismatch note (D-002).
+
+### Parameters
+
+Gate thresholds are named parameters on the 0-100 COT Index scale. The values below are illustrative defaults from `config/thresholds.example.toml`; they can be overridden locally (D-010).
+
+| Parameter | Example | Meaning |
+|---|---|---|
+| `UNWIND_LOW` | 30 | BULLISH UNWIND: index at or below this |
+| `UNWIND_LOW_PRIOR` | 20 | BULLISH UNWIND: prior-week index at or below this |
+| `UNWIND_HIGH` | 70 | BEARISH UNWIND: index at or above this |
+| `UNWIND_HIGH_PRIOR` | 80 | BEARISH UNWIND: prior-week index at or above this |
+| `EXTREME_HIGH` | 95 | EXTREME LONG: index at or above this |
+| `EXTREME_LOW` | 5 | EXTREME SHORT: index at or below this |
+| `COMM_FLAG_LOW` | 20 | EXTREME LONG flag: commercial index at or below this |
+| `COMM_FLAG_HIGH` | 80 | EXTREME SHORT flag: commercial index at or above this |
+| `TREND_MIN` | 25 | Trend gates: index at or above this |
+| `TREND_MAX` | 75 | Trend gates: index at or below this |
 
 ## 6. Macro Regime Readout
 

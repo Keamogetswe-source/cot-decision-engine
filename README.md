@@ -22,6 +22,7 @@ Because CFTC data lags (Tuesday positions, published Friday), each contract is s
 
 ```
 docs/      STRATEGY_SPEC.md, DECISIONS.md, MASTER_PROMPT.md
+config/    thresholds.example.toml (illustrative gate thresholds)
 src/       contracts, fetcher, validator, engine, storage, reporter, cli
 tests/     test_engine, test_validator, test_storage
 reports/   latest_matrix.md (auto-generated weekly)

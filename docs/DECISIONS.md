@@ -12,6 +12,7 @@ Choices that shape the engine, with the reason and the current status. A rule ch
 | D-006 | Python with `requests`, `pandas` and `pytest`; flat modules in `src/` | Accepted |
 | D-007 | How the SQLite ledger persists between GitHub Actions runs | Open |
 | D-008 | The fetcher pulls 40 weeks of history by default | Accepted |
+| D-010 | Gate thresholds are named parameters; the repository ships example values | Accepted |
 
 ---
 
@@ -84,3 +85,11 @@ Choices that shape the engine, with the reason and the current status. A rule ch
 **Decision:** The fetcher pulls 40 weeks of history by default, a buffer of 13 weeks. The window is a function parameter, not a strategy rule.
 
 **Consequences:** The validator (Milestone 2) reports contracts that still have fewer than 27 usable weeks.
+
+## D-010: Thresholds are parameters
+
+**Context:** The gates use numeric thresholds. Hard-coding them would make every tweak a code change and would bake one set of values into the project.
+
+**Decision:** Gate thresholds are named parameters. The repository ships illustrative defaults in `config/thresholds.example.toml`. The engine reads `config/thresholds.local.toml` first when it exists, and git ignores that file. Documents refer to parameters by name and show example values only.
+
+**Consequences:** The engine loads this config (Milestone 3, with `engine.py`), and tests run against the example file. Output from the shipped defaults is illustrative.
