@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .pytest_cache/
 config/thresholds.local.toml
+data/cache/

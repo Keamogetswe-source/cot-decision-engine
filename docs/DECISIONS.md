@@ -12,6 +12,7 @@ Choices that shape the engine, with the reason and the current status. A rule ch
 | D-006 | Python with `requests`, `pandas` and `pytest`; flat modules in `src/` | Accepted |
 | D-007 | How the SQLite ledger persists between GitHub Actions runs | Open |
 | D-008 | The fetcher pulls 40 weeks of history by default | Accepted |
+| D-009 | Zip fallback and a 12-hour local cache | Proposed |
 | D-010 | Gate thresholds are named parameters; the repository ships example values | Accepted |
 
 ---
@@ -85,6 +86,20 @@ Choices that shape the engine, with the reason and the current status. A rule ch
 **Decision:** The fetcher pulls 40 weeks of history by default, a buffer of 13 weeks. The window is a function parameter, not a strategy rule.
 
 **Consequences:** The validator (Milestone 2) reports contracts that still have fewer than 27 usable weeks.
+
+## D-009: Zip fallback and local cache (proposed)
+
+**Context:** Milestone 2 asks for a `deacot{year}.zip` fallback and local `--refresh` caching.
+
+**Proposal:**
+- Socrata is tried first. If it fails or returns no rows, the yearly zip files on cftc.gov are used, one per calendar year in the window. If both fail, the run stops and reports both reasons.
+- The cache is a CSV plus a small JSON file in `data/cache/`, which is git-ignored. It is reused for 12 hours, and only for a window and set of contracts it fully covers. `--refresh` skips it.
+- A failed or empty fetch is never cached. A damaged cache counts as a miss, not an error.
+- All of this lives in `fetcher.py`; no new module.
+
+**Consequences:** The result records where the data came from ("socrata" or "zip") and any warnings, so the report can say when the fallback was used. The `--refresh` flag itself arrives with `cli.py` (Milestone 3).
+
+**Status:** Proposed. The 12-hour limit is a guess; change it if you prefer something else.
 
 ## D-010: Thresholds are parameters
 
