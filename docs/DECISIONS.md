@@ -15,6 +15,7 @@ Choices that shape the engine, with the reason and the current status. A rule ch
 | D-009 | Zip fallback and a 12-hour local cache | Proposed |
 | D-010 | Gate thresholds are named parameters; the repository ships example values | Accepted |
 | D-011 | Validator reports only; errors block scoring, warnings go in the report | Proposed |
+| D-012 | Engine behaviour for blocked contracts, zero values and history | Proposed |
 
 ---
 
@@ -122,5 +123,21 @@ Choices that shape the engine, with the reason and the current status. A rule ch
 - Windows count reports, not calendar weeks.
 
 **Consequences:** The validator sees report dates, not publication dates, so it cannot see a late release such as the 2025 shutdown backlog. Tracking publication dates would be a separate change.
+
+**Status:** Proposed.
+
+## D-012: Engine behaviour (proposed)
+
+**Context:** The spec leaves a few cases open: contracts the validator blocks, a net or flow of exactly zero, and where the thresholds are loaded.
+
+**Proposal:**
+- The engine is pure computation: positions and thresholds in, signals out. No network, files or database. Loading the thresholds lives in `config.py`.
+- Gates are checked in order and the first match wins. A net or flow of exactly zero never counts as a trend (the spec says `> 0` and `< 0`). Gate 2 treats zero flow as in range (`>=` and `<=`).
+- A contract the validator blocks, or one without enough history, gets no label. It is left out of the macro regime and the report shows why.
+- If the prior-week index is undefined, Gate 1's prior-week clause is not applied. The contract can still be labelled on its current index.
+- Each week is scored from its own trailing window, so past weeks can be re-scored from the same data.
+- On Python 3.10, TOML is read through the `tomli` package.
+
+**Consequences:** The weekly ledger (Day 8) can store signals computed here without recomputing history. The report needs a line for contracts that have no label.
 
 **Status:** Proposed.
