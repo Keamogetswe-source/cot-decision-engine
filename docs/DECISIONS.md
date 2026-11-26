@@ -16,6 +16,8 @@ Choices that shape the engine, with the reason and the current status. A rule ch
 | D-010 | Gate thresholds are named parameters; the repository ships example values | Accepted |
 | D-011 | Validator reports only; errors block scoring, warnings go in the report | Proposed |
 | D-012 | Engine behaviour for blocked contracts, zero values and history | Proposed |
+| D-013 | Macro readout: three regimes, unlabelled contracts count as not met | Proposed |
+| D-014 | Which report to use for ZN | Open |
 
 ---
 
@@ -141,3 +143,29 @@ Choices that shape the engine, with the reason and the current status. A rule ch
 **Consequences:** The weekly ledger (Day 8) can store signals computed here without recomputing history. The report needs a line for contracts that have no label.
 
 **Status:** Proposed.
+
+## D-013: Macro readout (proposed)
+
+**Context:** Spec section 6 defines the Risk-Off and Growth rules and the FX cross matrix. It does not say what to call a week where neither rule is met, or how to treat contracts without a label.
+
+**Proposal:**
+- The readout has three values: RISK-OFF / INSURANCE BID, GROWTH / REFLATION BID, and MIXED when neither rule is met. MIXED is needed so the ledger can record regime transitions.
+- Bullish and Bearish follow D-004. A contract with no label counts as not met in every rule, and the readout lists it.
+- The two regimes cannot both be true in one week, because they need different `ES` labels.
+- `ZN` is read as given: net long is Bullish ("bond buying"). When Risk-Off rests on `ZN` alone, the readout says so (D-014).
+- The FX cross matrix lists every Bullish currency against every Bearish currency (long the Bullish one, short the Bearish one), in contract order and unranked. It uses currencies only.
+- This lives in `macro.py`, separate from the gates in `engine.py`.
+
+**Consequences:** The ledger (Day 8) stores one regime per report date and can compare it with the previous week's.
+
+**Status:** Proposed.
+
+## D-014: Which report to use for ZN (open)
+
+**Context:** Treasury futures can carry large offsetting positions from different trader types, so the Legacy non-commercial net may be a poor read of "bond buying". Dashboards that cover Treasuries often use the asset-manager net from the Traders in Financial Futures (TFF) report instead.
+
+**Options:**
+1. Keep Legacy for `ZN`, as in the master prompt (current behaviour).
+2. Add the TFF report for `ZN` only.
+
+**Status:** Open. Until it is decided, Legacy is used and the readout carries a caveat when `ZN` alone supports Risk-Off.
