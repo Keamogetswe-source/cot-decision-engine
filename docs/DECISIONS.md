@@ -18,6 +18,7 @@ Choices that shape the engine, with the reason and the current status. A rule ch
 | D-012 | Engine behaviour for blocked contracts, zero values and history | Proposed |
 | D-013 | Macro readout: three regimes, unlabelled contracts count as not met | Proposed |
 | D-014 | Which report to use for ZN | Open |
+| D-015 | SQLite ledger: three tables, upserts, public and private files | Proposed |
 
 ---
 
@@ -169,3 +170,18 @@ Choices that shape the engine, with the reason and the current status. A rule ch
 2. Add the TFF report for `ZN` only.
 
 **Status:** Open. Until it is decided, Legacy is used and the readout carries a caveat when `ZN` alone supports Risk-Off.
+
+## D-015: SQLite ledger (proposed)
+
+**Context:** Milestone 3 asks for idempotent SQLite persistence in `cot_snapshots` and `weekly_signals`, plus `Prev Regime -> Current Regime` tracking.
+
+**Proposal:**
+- Three tables: `cot_snapshots` (raw weekly positions and where they came from), `weekly_signals` (one row per contract per week) and `weekly_regimes` (one row per week). The third table is an addition to the two named in the master prompt; it is what the transitions are read from.
+- Every write is an upsert keyed on report date and contract (regimes: report date). Re-running a week updates its rows and never duplicates them. A week is written in a single transaction, so a failure keeps nothing.
+- Transitions are read by comparing each stored week with the one before it, not stored a second time.
+- Results made with the shipped example thresholds go to `data/ledger.db`. Results made with any other threshold file go to `data/ledger.local.db`, which git ignores. The public ledger refuses results from any other thresholds, so they cannot be written there by mistake.
+- Whether `data/ledger.db` is committed to the repository is a separate question (D-007).
+
+**Consequences:** The weekly report (Day 9) can show last week's regime and which contracts changed label by reading the ledger.
+
+**Status:** Proposed.

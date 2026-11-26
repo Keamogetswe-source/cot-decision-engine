@@ -5,3 +5,5 @@ __pycache__/
 .pytest_cache/
 config/thresholds.local.toml
 data/cache/
+data/ledger.local.db
+data/ledger.local.db-journal
