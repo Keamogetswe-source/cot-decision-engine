@@ -19,6 +19,7 @@ Choices that shape the engine, with the reason and the current status. A rule ch
 | D-013 | Macro readout: three regimes, unlabelled contracts count as not met | Proposed |
 | D-014 | Which report to use for ZN | Open |
 | D-015 | SQLite ledger: three tables, upserts, public and private files | Proposed |
+| D-016 | One command; reports and ledger share the public/private rule; weeks are back-filled | Proposed |
 
 ---
 
@@ -183,5 +184,21 @@ Choices that shape the engine, with the reason and the current status. A rule ch
 - Whether `data/ledger.db` is committed to the repository is a separate question (D-007).
 
 **Consequences:** The weekly report (Day 9) can show last week's regime and which contracts changed label by reading the ledger.
+
+**Status:** Proposed.
+
+## D-016: Command line and reports (proposed)
+
+**Context:** Milestones 2 and 3 ask for a `--refresh` option, Markdown and CSV reports, and regime transitions.
+
+**Proposal:**
+- One command, `python -m src`, runs the whole pipeline: fetch, validate, score, regime readout, ledger, report.
+- It writes `latest_matrix.md` and `latest_matrix.csv`. Results made with the shipped example thresholds go to `reports/`. Results made with any other threshold file go to `reports/local/`, which git ignores. The public folder refuses them, as the public ledger does (D-015), and the command checks this before it fetches anything.
+- The report shows which threshold file was used but never the threshold values.
+- Each run also re-scores every earlier week that has a full window, from the same data, so a previous regime exists from the first run. A contract the validator blocked stays unscored in all of those weeks.
+- `--refresh` skips the cache (D-009). `--dry-run` prints the report and writes nothing, using a temporary ledger. `--strict` exits with code 4 if the validator found errors.
+- Exit codes: 0 ok, 1 no data, 2 configuration error, 3 a write was refused, 4 data-quality errors under `--strict`.
+
+**Consequences:** The Saturday workflow (Day 10) is a single `python -m src` step. Reports written from the example thresholds are safe to commit.
 
 **Status:** Proposed.

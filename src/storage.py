@@ -165,6 +165,18 @@ def ledger_path_for(thresholds: Thresholds) -> Path:
     return PRIVATE_LEDGER
 
 
+def check_ledger_destination(path: Path | str, thresholds_source: str) -> None:
+    """Raise LedgerError if results from these thresholds may not go to ``path``."""
+    if (
+        Path(path).resolve() == PUBLIC_LEDGER.resolve()
+        and thresholds_source != PUBLIC_THRESHOLDS_SOURCE
+    ):
+        raise LedgerError(
+            "Refusing to write results from non-example thresholds into the public "
+            f"ledger. Use {PRIVATE_LEDGER.name} instead (see ledger_path_for)."
+        )
+
+
 def _now() -> datetime:
     return datetime.now(timezone.utc)
 
@@ -263,14 +275,7 @@ class Ledger:
             self._write_regime(readout, thresholds_source, scored_at or _now())
 
     def _guard_public(self, thresholds_source: str) -> None:
-        if (
-            self.path.resolve() == PUBLIC_LEDGER.resolve()
-            and thresholds_source != PUBLIC_THRESHOLDS_SOURCE
-        ):
-            raise LedgerError(
-                "Refusing to write results from non-example thresholds into the public "
-                f"ledger. Use {PRIVATE_LEDGER.name} instead (see ledger_path_for)."
-            )
+        check_ledger_destination(self.path, thresholds_source)
 
     def _write_snapshots(self, frame: pd.DataFrame, source: str, fetched_at: datetime) -> int:
         stamp = _iso(fetched_at)
