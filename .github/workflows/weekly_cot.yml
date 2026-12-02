@@ -1,0 +1,63 @@
+name: Weekly COT report
+
+on:
+  schedule:
+    # Saturdays 06:00 UTC, well after CFTC's Friday afternoon release.
+    - cron: "0 6 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-cot
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Make sure only the example thresholds are used
+        run: |
+          if [ -f config/thresholds.local.toml ]; then
+            echo "::error::config/thresholds.local.toml is in the repository. Remove it and keep it out of git."
+            exit 1
+          fi
+
+      - name: Run the tests
+        run: pytest -q
+
+      - name: Run the pipeline
+        id: pipeline
+        env:
+          SOCRATA_APP_TOKEN: ${{ secrets.SOCRATA_APP_TOKEN }}
+        run: |
+          set +e
+          python -m src --refresh --strict
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          # 4 means the validator found data-quality errors. The report is still
+          # published below, and the job is failed at the end so it is noticed.
+          if [ "$code" -ne 0 ] && [ "$code" -ne 4 ]; then
+            exit "$code"
+          fi
+
+      - name: Publish the report
+        run: bash scripts/publish_report.sh
+
+      - name: Fail on data-quality errors
+        if: steps.pipeline.outputs.exit_code == '4'
+        run: |
+          echo "::error::The validator found data-quality errors. See the Data quality section of reports/latest_matrix.md."
+          exit 1
