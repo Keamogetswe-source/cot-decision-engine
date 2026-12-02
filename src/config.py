@@ -12,7 +12,7 @@ from pathlib import Path
 
 try:  # Python 3.11+
     import tomllib
-except ModuleNotFoundError:  # Python 3.10
+except ModuleNotFoundError:  # pragma: no cover (Python 3.10 only)
     import tomli as tomllib  # type: ignore[no-redef]
 
 CONFIG_DIR = Path(__file__).resolve().parent.parent / "config"
