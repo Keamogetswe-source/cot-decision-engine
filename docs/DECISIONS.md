@@ -10,7 +10,7 @@ Choices that shape the engine, with the reason and the current status. A rule ch
 | D-004 | Overlay "Bullish" and "Bearish" include unwind and trend labels; Growth / Reflation needs both AUD and CAD | Accepted |
 | D-005 | `engine.py` is built at the start of Milestone 3 | Accepted |
 | D-006 | Python with `requests`, `pandas` and `pytest`; flat modules in `src/` | Accepted |
-| D-007 | How the SQLite ledger persists between GitHub Actions runs | Open |
+| D-007 | The weekly workflow commits the ledger back to the repository | Accepted |
 | D-008 | The fetcher pulls 40 weeks of history by default | Accepted |
 | D-009 | Zip fallback and a 12-hour local cache | Proposed |
 | D-010 | Gate thresholds are named parameters; the repository ships example values | Accepted |
@@ -20,6 +20,7 @@ Choices that shape the engine, with the reason and the current status. A rule ch
 | D-014 | Which report to use for ZN | Open |
 | D-015 | SQLite ledger: three tables, upserts, public and private files | Proposed |
 | D-016 | One command; reports and ledger share the public/private rule; weeks are back-filled | Proposed |
+| D-017 | Weekly workflow: Saturday run, tests first, publish only when the report changed | Proposed |
 
 ---
 
@@ -75,7 +76,7 @@ Choices that shape the engine, with the reason and the current status. A rule ch
 
 **Status:** Accepted at the start of Milestone 2.
 
-## D-007: Ledger persistence on GitHub Actions (open)
+## D-007: Ledger persistence on GitHub Actions
 
 **Context:** A GitHub Actions runner starts from a clean filesystem every run, so the SQLite ledger has nowhere to live between weeks.
 
@@ -83,7 +84,7 @@ Choices that shape the engine, with the reason and the current status. A rule ch
 1. Commit the weekly `.db` file back to the repository.
 2. Rebuild the ledger from cached CFTC data on every run.
 
-**Status:** Open. Decide during Milestone 3.
+**Status:** Accepted: option 1. It was chosen by default on Day 10, when no preference was given. The weekly workflow commits `data/ledger.db` along with the report, so the history keeps growing past the 40-week fetch window. Option 2 stays available as a fallback.
 
 ## D-008: Fetch window
 
@@ -200,5 +201,20 @@ Choices that shape the engine, with the reason and the current status. A rule ch
 - Exit codes: 0 ok, 1 no data, 2 configuration error, 3 a write was refused, 4 data-quality errors under `--strict`.
 
 **Consequences:** The Saturday workflow (Day 10) is a single `python -m src` step. Reports written from the example thresholds are safe to commit.
+
+**Status:** Proposed.
+
+## D-017: Weekly workflow (proposed)
+
+**Context:** Milestone 4 asks for a Saturday GitHub Actions workflow, and D-007 asked where the ledger lives between runs.
+
+**Proposal:**
+- The workflow runs on Saturdays at 06:00 UTC, after CFTC's Friday release, and can also be started by hand. It uses only the shipped example thresholds and fails if a local threshold file is in the repository.
+- It runs the tests first, then `python -m src --refresh --strict`.
+- `scripts/publish_report.sh` commits `reports/latest_matrix.md`, `reports/latest_matrix.csv` and `data/ledger.db` as `github-actions[bot]`, but only when the report differs once the fetch time is ignored. A holiday-delayed release therefore produces no commit.
+- If the validator finds errors, the report is still published and the run then fails, so the problem is visible.
+- A separate `tests.yml` workflow runs the tests on Python 3.10 and 3.12 for every push and pull request, with coverage.
+
+**Consequences:** The bot pushes to `main`, so pull before pushing your own work. The ledger is a binary file in git and its diffs are not readable; the history of the report is.
 
 **Status:** Proposed.
