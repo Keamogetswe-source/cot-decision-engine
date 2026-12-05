@@ -1,12 +1,12 @@
-# COT Decision Matrix: positions as of 2026-11-24
+# COT Decision Matrix: positions as of 2026-12-01
 
-CFTC Legacy Futures-Only · data: socrata (fresh, fetched 2026-12-02 05:23 UTC) · thresholds: example defaults
+CFTC Legacy Futures-Only · data: socrata (fresh, fetched 2026-12-05 15:20 UTC) · thresholds: example defaults
 
 ## Macro regime
 
 **MIXED**
 
-Unchanged from 2026-11-17 (MIXED).
+Unchanged from 2026-11-24 (MIXED).
 
 Neither the Risk-Off rule nor the Growth rule is met.
 
@@ -14,39 +14,44 @@ Neither the Risk-Off rule nor the Growth rule is met.
 
 | Contract | Group | Label | Gate | Spec net | WoW flow | Spec index | Comm index | Flags |
 |---|---|---|---|---|---|---|---|---|
-| JPY | Safe-haven FX | EXTREME LONG | 2 | 139,718 | +23,401 | 100.0 | 0.0 | comm divergence |
-| CHF | Safe-haven FX | EXTREME LONG | 2 | -4,035 | +4,246 | 100.0 | 0.0 | comm divergence, sign mismatch |
-| USD | US benchmark / cyclical FX | NEUTRAL | 4 | 13,151 | -194 | 55.7 | 44.3 |  |
-| EUR | US benchmark / cyclical FX | BULLISH UNWIND | 1 | -122,904 | +19,806 | 16.9 | 84.0 |  |
-| GBP | US benchmark / cyclical FX | NEUTRAL | 4 | -36,613 | -4,309 | 94.2 | 16.0 |  |
-| CAD | US benchmark / cyclical FX | EXTREME LONG | 2 | -34,971 | +10,077 | 98.4 | 4.1 | comm divergence, sign mismatch |
-| AUD | US benchmark / cyclical FX | EXTREME SHORT | 2 | -184,828 | -2,768 | 0.0 | 100.0 | comm divergence |
-| NZD | US benchmark / cyclical FX | BULLISH UNWIND | 1 | -63,214 | +31 | 2.6 | 97.5 |  |
-| XAU | Commodities | EXTREME SHORT | 2 | 157,349 | -8,783 | 0.0 | 100.0 | comm divergence, sign mismatch |
-| WTI | Commodities | EXTREME SHORT | 2 | 52,435 | -10,701 | 0.0 | 100.0 | comm divergence, sign mismatch |
-| ES | Equities | NEUTRAL | 4 | -52,246 | +41,720 | 72.6 | 27.7 |  |
-| ZN | Sovereign rates | EXTREME SHORT | 2 | -1,096,582 | -47,683 | 0.0 | 100.0 | comm divergence |
+| JPY | Safe-haven FX | BEARISH UNWIND | 1 | 90,615 | -49,103 | 83.8 | 19.3 |  |
+| CHF | Safe-haven FX | NEUTRAL | 4 | -8,252 | -4,217 | 88.6 | 0.0 |  |
+| USD | US benchmark / cyclical FX | NEUTRAL | 4 | 12,502 | -649 | 52.7 | 47.6 |  |
+| EUR | US benchmark / cyclical FX | BULLISH UNWIND | 1 | -95,094 | +27,810 | 32.6 | 66.8 |  |
+| GBP | US benchmark / cyclical FX | EXTREME LONG | 2 | -36,015 | +598 | 95.0 | 18.0 | comm divergence, sign mismatch |
+| CAD | US benchmark / cyclical FX | NEUTRAL | 4 | -65,095 | -30,124 | 77.8 | 23.5 |  |
+| AUD | US benchmark / cyclical FX | BULLISH UNWIND | 1 | -167,381 | +17,447 | 8.6 | 93.2 |  |
+| NZD | US benchmark / cyclical FX | BULLISH UNWIND | 1 | -58,758 | +4,456 | 8.5 | 93.3 |  |
+| XAU | Commodities | EXTREME SHORT | 2 | 151,238 | -6,111 | 0.0 | 100.0 | comm divergence, sign mismatch |
+| WTI | Commodities | EXTREME SHORT | 2 | 41,590 | -10,845 | 0.0 | 100.0 | comm divergence, sign mismatch |
+| ES | Equities | NEUTRAL | 4 | -41,410 | +10,836 | 75.7 | 25.2 |  |
+| ZN | Sovereign rates | BULLISH UNWIND | 1 | -880,046 | +216,536 | 75.3 | 18.2 |  |
 
 ## Label changes
 
-Since 2026-11-17:
+Since 2026-11-24:
 
-- **JPY**: BEARISH UNWIND → EXTREME LONG
-- **EUR**: NEUTRAL → BULLISH UNWIND
-- **GBP**: EXTREME LONG → NEUTRAL
-- **CAD**: NEUTRAL → EXTREME LONG
-- **NZD**: EXTREME SHORT → BULLISH UNWIND
-- **XAU**: NEUTRAL → EXTREME SHORT
+- **JPY**: EXTREME LONG → BEARISH UNWIND
+- **CHF**: EXTREME LONG → NEUTRAL
+- **GBP**: NEUTRAL → EXTREME LONG
+- **CAD**: EXTREME LONG → NEUTRAL
+- **AUD**: EXTREME SHORT → BULLISH UNWIND
+- **ZN**: EXTREME SHORT → BULLISH UNWIND
 
 ## FX cross matrix
 
-No Bullish currency lines up against a Bearish one this week.
+A Bullish currency lined up against a Bearish one. Commodities, equities and bonds are never paired.
+
+| Long | Short | Long label | Short label |
+|---|---|---|---|
+| EUR | JPY | BULLISH UNWIND | BEARISH UNWIND |
+| AUD | JPY | BULLISH UNWIND | BEARISH UNWIND |
+| NZD | JPY | BULLISH UNWIND | BEARISH UNWIND |
 
 ## Regime history
 
 | Week | Regime | Change |
 |---|---|---|
-| 2026-10-06 | MIXED |  |
 | 2026-10-13 | MIXED |  |
 | 2026-10-20 | MIXED |  |
 | 2026-10-27 | MIXED |  |
@@ -54,6 +59,7 @@ No Bullish currency lines up against a Bearish one this week.
 | 2026-11-10 | MIXED |  |
 | 2026-11-17 | MIXED |  |
 | 2026-11-24 | MIXED |  |
+| 2026-12-01 | MIXED |  |
 
 ## Data quality
 
@@ -61,8 +67,7 @@ No Bullish currency lines up against a Bearish one this week.
 
 ## Contract notes
 
-- **CHF**: Label follows the index; speculators are net short (D-002).
-- **CAD**: Label follows the index; speculators are net short (D-002).
+- **GBP**: Label follows the index; speculators are net short (D-002).
 - **XAU**: Label follows the index; speculators are net long (D-002).
 - **WTI**: Label follows the index; speculators are net long (D-002).
 
